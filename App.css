@@ -1,0 +1,866 @@
+/* Right Panel Styles */
+.right-panel {
+  width: 400px;
+  background: white;
+  border-left: 1px solid #e1e5e9;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.05);
+}
+
+.details-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.dataset-details h4 {
+  margin: 0 0 20px 0;
+  color: #24292e;
+  font-size: 20px;
+  font-weight: 600;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e1e5e9;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f6f8fa;
+}
+
+.detail-item label {
+  font-weight: 500;
+  color: #6e7781;
+  font-size: 14px;
+}
+
+.detail-item span {
+  color: #24292e;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.actions {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.action-button {
+  padding: 10px 16px;
+  border: 1px solid #e1e5e9;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.action-button:hover {
+  background: #f6f8fa;
+}
+
+.action-button.primary {
+  background: #2ea44f;
+  color: white;
+  border-color: #2ea44f;
+}
+
+.action-button.primary:hover {
+  background: #2c974b;
+}
+
+.no-selection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: #6e7781;
+}
+
+.placeholder-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.no-selection h4 {
+  margin: 0 0 8px 0;
+  color: #24292e;
+}
+
+.no-selection p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.error-message {
+  background: #ffebe9;
+  color: #cf222e;
+  padding: 12px 16px;
+  margin: 12px;
+  border-radius: 6px;
+  border: 1px solid #ff8182;
+  font-size: 14px;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:hover .node-content {
+  background-color: #f0f7ff;
+}
+
+/* Add to App.css */
+.button-group {
+  display: flex;
+  gap: 4px;
+}
+
+.no-data {
+  padding: 20px;
+  text-align: center;
+  color: #6e7781;
+  font-style: italic;
+}
+
+.file-info {
+  padding: 12px 16px;
+  background: #f6f8fa;
+  border-top: 1px solid #e1e5e9;
+  font-size: 12px;
+  color: #6e7781;
+}
+
+.file-info p {
+  margin: 4px 0;
+}
+
+/* === ADD THESE STYLES TO YOUR EXISTING App.css === */
+
+/* Right Panel - Available Datasets */
+.available-datasets {
+  padding: 16px;
+}
+
+.available-item {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  margin-bottom: 4px;
+  background: white;
+  border: 1px solid #e1e5e9;
+  border-radius: 6px;
+  cursor: grab;
+  transition: all 0.2s;
+}
+
+.available-item:active {
+  cursor: grabbing;
+}
+
+.item-icon {
+  margin-right: 12px;
+  font-size: 16px;
+}
+
+.item-name {
+  flex: 1;
+  font-size: 13px;
+  color: #24292e;
+}
+
+.item-size {
+  font-size: 12px;
+  color: #6e7781;
+  background: #f6f8fa;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+/* Group Drop Zones */
+.group-drop-zone {
+  border: 2px dashed transparent;
+  border-radius: 6px;
+  padding: 4px;
+  transition: all 0.2s;
+}
+
+.group-drop-zone:hover {
+  border-color: #e1e5e9;
+}
+
+.group-drop-zone.drag-over {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+}
+
+/* Details Section */
+.details-section {
+  margin-top: 20px;
+  border-top: 1px solid #e1e5e9;
+}
+
+.details-section .panel-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e1e5e9;
+}
+
+.details-section .panel-header h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* === FIX THE LAYOUT - LEFT & RIGHT PANELS SIDE BY SIDE === */
+
+.dataset-manager {
+  display: flex;
+  height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Left Panel - Fixed width on the LEFT */
+.left-panel {
+  width: 600px;
+  background: white;
+  border-right: 1px solid #e1e5e9;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Right Panel - Takes remaining space on the RIGHT */
+.right-panel {
+  flex: 1;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Panel headers */
+.panel-header {
+  padding: 20px;
+  border-bottom: 1px solid #e1e5e9;
+  background: #fafbfc;
+}
+
+.panel-header h3 {
+  margin: 0 0 8px 0;
+  color: #24292e;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.panel-header p {
+  margin: 0;
+  color: #6e7781;
+  font-size: 14px;
+}
+
+/* Tree view in left panel */
+.tree-view {
+  flex: 1;
+  padding: 16px 8px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* Available datasets in right panel */
+.available-datasets {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* Details section in right panel */
+.details-section {
+  border-top: 1px solid #e1e5e9;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* Rest of your existing styles remain the same */
+.available-item {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  margin-bottom: 0;
+  background: white;
+  border: none;
+  border-radius: 6px;
+  cursor: grab;
+  transition: all 0.2s;
+}
+
+.available-item:hover {
+  border-color: #d0d7de;
+}
+
+.available-item:active {
+  cursor: grabbing;
+}
+
+.item-icon {
+  margin-right: 12px;
+  font-size: 16px;
+}
+
+.item-name {
+  flex: 1;
+  font-size: 14px;
+  color: #24292e;
+}
+
+.item-size {
+  font-size: 12px;
+  color: #6e7781;
+  background: #f6f8fa;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+/* Group Drop Zones */
+.group-drop-zone {
+  border: 2px dashed transparent;
+  border-radius: 6px;
+  padding: 4px;
+  transition: all 0.2s;
+}
+
+.group-drop-zone:hover {
+  border-color: #e1e5e9;
+}
+
+.group-drop-zone.drag-over {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+}
+
+/* Details content */
+.details-content {
+  padding: 20px;
+}
+
+.dataset-details h4 {
+  margin: 0 0 16px 0;
+  color: #24292e;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f6f8fa;
+}
+
+.detail-item label {
+  font-weight: 500;
+  color: #6e7781;
+  font-size: 14px;
+}
+
+.detail-item span {
+  color: #24292e;
+  font-size: 14px;
+}
+
+.no-selection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #6e7781;
+  padding: 40px 20px;
+}
+
+.placeholder-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.no-data {
+  padding: 20px;
+  text-align: center;
+  color: #6e7781;
+  font-style: italic;
+}
+
+/* Scrollbars */
+.tree-view::-webkit-scrollbar,
+.available-datasets::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tree-view::-webkit-scrollbar-track,
+.available-datasets::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.tree-view::-webkit-scrollbar-thumb,
+.available-datasets::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.tree-view::-webkit-scrollbar-thumb:hover,
+.available-datasets::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* === ADD GROUP STYLES === */
+
+.button-group {
+  display: flex;
+  gap: 8px;
+}
+
+.add-group-form {
+  padding: 16px;
+  background: #f6f8fa;
+  border-bottom: 1px solid #e1e5e9;
+  margin: 0; /* Ensure no margin overflow */
+  box-sizing: border-box; /* Include padding in width calculation */
+}
+
+.group-input {
+  width: calc(100% - 24px); /* Account for padding */
+  padding: 8px 12px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 8px;
+  box-sizing: border-box; /* Important: include padding in width */
+}
+
+.group-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.confirm-button {
+  background: #2ea44f;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.confirm-button:hover {
+  background: #2c974b;
+}
+
+.cancel-button {
+  background: #6e7781;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.cancel-button:hover {
+  background: #5a6268;
+}
+
+.group-header {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.delete-group-btn {
+  position: absolute;
+  right: 8px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.group-drop-zone:hover .delete-group-btn {
+  opacity: 1;
+}
+
+.delete-group-btn:hover {
+  background: #28a745;
+}
+
+/* === SAVE BUTTON STYLES === */
+
+.save-button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.save-button:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.save-button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.save-status {
+  padding: 12px 16px;
+  margin: 0 16px 16px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.save-status.success {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.save-status.error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.save-status.warning {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+/* === RELOAD DATASETS BUTTON STYLES === */
+
+.reload-datasets-button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+.reload-datasets-button:hover {
+  background: #2563eb;
+}
+
+/* Ensure the panel header layout works well */
+.panel-header > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.panel-header h3 {
+  margin: 0 0 4px 0;
+}
+
+.panel-header p {
+  margin: 0;
+}
+
+/* === NEW STYLES TO ADD TO EXISTING App.css === */
+
+/* Reload Datasets Button */
+.reload-datasets-button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+.reload-datasets-button:hover {
+  background: #2563eb;
+}
+
+/* Make left panel wider - UPDATE EXISTING STYLE */
+.left-panel {
+  width: 600px; /* Change this value in your existing .left-panel style */
+}
+
+/* Save Status Styles */
+.save-status {
+  padding: 12px 16px;
+  margin: 0 16px 16px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.save-status.success {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.save-status.error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* Add these styles to your App.css */
+
+/* Make ALL text in left panel smaller */
+.left-panel {
+  font-size: 13px;
+}
+
+/* Or make group headers specifically smaller */
+.group-header {
+  font-size: 14px;
+}
+
+/* Make dataset items smaller */
+.dataset-node {
+  font-size: 13px;
+}
+
+/* If those classes don't work, try these more general selectors */
+.tree-view > div > div {
+  font-size: 14px;
+}
+
+.tree-view > div > div > div {
+  font-size: 13px;
+}
+
+/* Force both panel headers to be exactly the same height */
+.left-panel .panel-header,
+.right-panel .panel-header {
+  height: 80px !important;
+  padding: 20px !important;
+  min-height: 80px !important;
+  display: flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+
+.reload-datasets-button.active {
+  background: #28a745; /* Green when active */
+}
+
+.reload-datasets-button.active:hover {
+  background: #218838; /* Darker green on hover */
+}
+
+/* Make all buttons in the button group compact */
+.button-group button {
+  padding: 4px 8px !important;
+  font-size: 12px !important;
+  margin: 0 2px !important;
+  min-width: auto !important;
+}
+
+/* Or target specific buttons */
+.add-button, .save-button {
+  padding: 4px 8px !important;
+  font-size: 12px !important;
+  margin: 0 2px !important;
+}
+
+.reload-datasets-button {
+  padding: 4px 8px !important;
+  font-size: 12px !important;
+  margin: 0 2px !important;
+  min-height: auto !important;
+  height: auto !important;
+  line-height: normal !important;
+}
+
+/* Make both left and right panel dataset hovers the same color */
+.dataset-node:hover,
+.available-item:hover {
+  border-color: #3b82f6 !important;
+}
+
+.default-topic-button {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.default-topic-button:hover {
+  background: #218838;
+}
+
+.available-item.selected {
+  background-color: #e3f2fd;
+  border: 2px solid #2196f3;
+  border-radius: 4px;
+}
+
+.selection-indicator {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: #2196f3;
+  color: white;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.available-item {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Minimal selection styles - no borders */
+.tree-node.child.selected {
+  background-color: #f0f8ff; /* Very subtle blue background */
+}
+
+.available-item.selected {
+  background-color: #f0f8ff; /* Same subtle selection */
+}
+
+/* Remove any borders from the existing styles if needed */
+.available-item, .tree-node.child {
+  border: none !important;
+}
+
+/* Selection styles */
+.tree-node.child.selected {
+  background-color: #f0f8ff;
+}
+
+.available-item.selected {
+  background-color: #f0f8ff;
+}
+
+.selection-indicator {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: #2196f3;
+  color: white;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.available-item {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Left Panel Dataset Indentation */
+.node-children {
+  margin-left: 20px; /* ← ONLY CHANGE: Add indentation for datasets */
+}
+
+/* Left Panel Dataset Hover */
+.tree-node.child:hover {
+  background-color: #f5f5f5; /* ← Add hover highlight */
+}
+
+.tree-node.child.selected {
+  background-color: #e3f2fd; /* ← Blue for selection (matches right panel) */
+  border: 2px solid #2196f3;
+}
+
+/* Right Panel - Match left panel hover color (gray) */
+.available-item:hover {
+  background-color: #f5f5f5; /* ← Gray for hover (matches left panel) */
+}
+
+/* === NESTED TREE STRUCTURE STYLES === */
+
+/* Nested Tree Structure */
+.tree-node {
+  margin: 2px 0;
+}
+
+.node-children {
+  margin-left: 20px;
+  border-left: 1px solid #e9ecef;
+  padding-left: 8px;
+}
+
+.group-header {
+  font-weight: bold;
+  padding: 6px 8px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.group-header:hover {
+  background-color: #e9ecef;
+}
+
+.node-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.node-content:hover {
+  background-color: #f5f5f5;
+}
+
+.node-content.selected {
+  background-color: #e3f2fd;
+}
